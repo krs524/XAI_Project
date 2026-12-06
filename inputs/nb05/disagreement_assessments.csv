@@ -1,0 +1,49 @@
+student_id,category,selection_criterion,diagnostic_reason,assessment,reasoning
+3719,Typical,Lowest top-5 A1,R1,Unresolved,"Focal TreeSHAP–LIME A1 stays at 0.1111 across five seeds; secondary TreeSHAP–DiCE A4 varies from 50% to 100%, supporting a seed effect for that pair only."
+3719,Typical,Lowest top-5 A1,R2,Possible,The available matched academic comparison has 7.80 pp nonadditivity; its contribution to the focal ranking disagreement was not isolated.
+3719,Typical,Lowest top-5 A1,R3,Possible,LIME anchor error is 10.19 pp and independent directional agreement is 45.71%; approximation limitations are relevant but their contribution to disagreement was not isolated.
+3719,Typical,Lowest top-5 A1,R4,Possible,"Age and unemployment are prohibited in DiCE; restrictions are relevant to secondary attribution–DiCE disagreement, not a direct explanation of focal A1."
+3719,Typical,Lowest top-5 A1,R5,Possible,The methods have different explanation objectives; their contribution to disagreement was not isolated.
+3719,Typical,Lowest top-5 A1,R6,Unresolved,"Kernel choice and width were held fixed, so their influence cannot be determined."
+3719,Typical,Lowest top-5 A1,R7,Possible,"Different reference data and feature representations are relevant, but their contribution to disagreement was not isolated."
+3719,Typical,Lowest top-5 A1,R8,Supported,"A1 falls from 0.5385 at top-10 to 0.1111 at top-5, and semester grade is omitted from LIME top-5. Truncation affects measured agreement, not necessarily the underlying ranking differences."
+183,Typical,Lowest mean top-5 A4,R1,Unresolved,Top-five attribution–DiCE coverage remains 0% across all five tested seeds; no seed-related change in focal agreement is observed.
+183,Typical,Lowest mean top-5 A4,R2,Possible,The available matched academic comparison shows −2.08 pp nonadditivity; its contribution to disagreement was not isolated.
+183,Typical,Lowest mean top-5 A4,R3,Possible,LIME has a 16.77 pp anchor error and 36.11% independent directional agreement; approximation limitations may contribute to disagreement.
+183,Typical,Lowest mean top-5 A4,R4,Unresolved,"Grade is permitted in DiCE, as are nine of the ten top-five attribution entries across both methods; the effect of search restrictions was not isolated."
+183,Typical,Lowest mean top-5 A4,R5,Possible,"Attribution methods rank grade eighth and twenty-second, while a grade-only counterfactual reverses the class; the methods have different objectives."
+183,Typical,Lowest mean top-5 A4,R6,Unresolved,"Kernel choice and width were held fixed, so their influence cannot be determined."
+183,Typical,Lowest mean top-5 A4,R7,Possible,"TreeSHAP and LIME use different references and representations; grade ranks eighth and twenty-second respectively, but reference effects were not isolated."
+183,Typical,Lowest mean top-5 A4,R8,Supported,"Grade is removed at top-five in both methods, while TreeSHAP retains it at top-ten and LIME does not. Reduction affects coverage, not the original ranking difference."
+2913,Unusual,Lowest top-5 A1,R1,Supported,Focal TreeSHAP–LIME A1 varies from 0.1111 to 0.2500 across five LIME seeds; disagreement persists across all tested seeds.
+2913,Unusual,Lowest top-5 A1,R2,Possible,The matched academic comparison shows −2.13 pp nonadditivity; its contribution to the focal disagreement was not isolated.
+2913,Unusual,Lowest top-5 A1,R3,Supported,"Father’s qualification ranks fifth in LIME and twenty-fifth in TreeSHAP. Two tested replacements produce zero model response but a +7.80 pp surrogate response, supporting a feature-specific approximation mismatch, not a complete explanation of ranking disagreement."
+2913,Unusual,Lowest top-5 A1,R4,Not applicable,The focal comparison is TreeSHAP–LIME. DiCE is unavailable because of an unsupported unseen category; no attribution–counterfactual disagreement can be assessed.
+2913,Unusual,Lowest top-5 A1,R5,Possible,TreeSHAP and LIME have different explanation objectives; their contribution to the focal disagreement was not isolated.
+2913,Unusual,Lowest top-5 A1,R6,Unresolved,"Kernel choice and width were held fixed, so their influence cannot be determined."
+2913,Unusual,Lowest top-5 A1,R7,Possible,"Different reference data and representations, including the LIME condition for father’s qualification, may contribute to disagreement; their individual effects were not isolated."
+2913,Unusual,Lowest top-5 A1,R8,Supported,"A1 falls from 0.3333 at top-10 to 0.1111 at top-5 and rises to 0.2000 at top-3. Reduction affects measured overlap, not necessarily the original ranking differences."
+874,Unusual,Lowest top-5 A4,R1,Supported,Varying LIME seeds changes LIME–DiCE coverage from 0% to 100%; varying DiCE seeds leaves it at 0%. This supports a LIME seed effect on focal agreement.
+874,Unusual,Lowest top-5 A4,R2,Possible,Matched academic nonadditivity is −1.74 pp for the lower replacement and zero for the higher replacement. Its contribution to disagreement was not isolated.
+874,Unusual,Lowest top-5 A4,R3,Supported,"Reducing approved units from five to two increases model dropout probability by 60.96 pp, while LIME estimates a decrease of 14.70 pp. This demonstrates a mismatch for a disputed feature, not the cause of the entire focal disagreement."
+874,Unusual,Lowest top-5 A4,R4,Unresolved,"Gender and both parents’ occupations are prohibited in DiCE, but semester grade is permitted. The effect of relaxing the restrictions was not tested."
+874,Unusual,Lowest top-5 A4,R5,Possible,"Attribution methods explain the original prediction, while DiCE searches for class-reversing changes. These different objectives may contribute to the observed feature priorities."
+874,Unusual,Lowest top-5 A4,R6,Unresolved,Kernel choice and width were held fixed; their specific influence was not tested.
+874,Unusual,Lowest top-5 A4,R7,Possible,"Approved-unit values of two and six both leave the original LIME interval, producing identical surrogate responses despite opposing model responses. Separate reference and neighborhood effects were not isolated."
+874,Unusual,Lowest top-5 A4,R8,Supported,Reducing LIME from top-10 to top-5 removes semester grade and lowers counterfactual coverage from 100% to 0%. TreeSHAP retains grade at both sizes.
+3731,Difficult,Lowest top-5 A1,R1,Supported,Focal TreeSHAP–LIME A1 varies from 0.1111 to 0.2500 across LIME seeds; secondary attribution–counterfactual coverage varies from 0% to 100% across DiCE seeds.
+3731,Difficult,Lowest top-5 A1,R2,Unresolved,Neither matched academic comparison is available; the contribution of dependencies and nonadditivity to disagreement cannot be determined.
+3731,Difficult,Lowest top-5 A1,R3,Possible,LIME anchor error is 17.95 pp; grouped nationality and international-status replacements produce zero model response but a +8.48 pp surrogate response. The disputed feature was not isolated.
+3731,Difficult,Lowest top-5 A1,R4,Not applicable,DiCE feature restrictions do not apply to the focal TreeSHAP–LIME disagreement; their influence on secondary counterfactual comparisons remains unresolved.
+3731,Difficult,Lowest top-5 A1,R5,Possible,The methods use distinct explanation objectives that may contribute to different feature priorities; their case-specific influence was not isolated.
+3731,Difficult,Lowest top-5 A1,R6,Unresolved,Kernel choice and width were fixed; their specific influence was not tested.
+3731,Difficult,Lowest top-5 A1,R7,Possible,Different reference definitions and categorical or interval representations are relevant to discrepancies for international status and approved units; their separate effects were not isolated.
+3731,Difficult,Lowest top-5 A1,R8,Supported,"TreeSHAP–LIME Jaccard similarity decreases from 0.3333 at top-10 to 0.1111 at top-5 and zero at top-3, demonstrating an effect of reduction on measured agreement."
+1621,Difficult,Lowest mean top-5 A4,R1,Unresolved,Top-five attribution–DiCE coverage stays at 0% across all five tested seeds; no seed-related variation in focal agreement is observed.
+1621,Difficult,Lowest mean top-5 A4,R2,Possible,The available matched academic comparison shows +3.96 pp nonadditivity; its contribution to disagreement was not isolated.
+1621,Difficult,Lowest mean top-5 A4,R3,Possible,"LIME has 28.64 pp anchor error and 26.22 pp independent prediction MAE, but both attribution methods rank semester grade seventeenth. LIME limitations may contribute to its omission but do not explain the shared omission."
+1621,Difficult,Lowest mean top-5 A4,R4,Unresolved,"Two TreeSHAP top-five features are prohibited in DiCE, but semester grade is permitted. The influence of alternative restrictions was not tested."
+1621,Difficult,Lowest mean top-5 A4,R5,Possible,"A grade-only counterfactual reduces dropout probability from 53.19% to 48.90%, crossing the threshold despite grade ranking seventeenth in both attribution methods. Distinct objectives plausibly explain the different priorities."
+1621,Difficult,Lowest mean top-5 A4,R6,Unresolved,Kernel choice and width were fixed; their specific influence was not tested.
+1621,Difficult,Lowest mean top-5 A4,R7,Possible,Both tested grade replacements leave the same LIME interval and produce identical surrogate responses despite opposite model responses. The separate effects of reference and neighborhood definitions were not isolated.
+1621,Difficult,Lowest mean top-5 A4,R8,Supported,"Semester grade ranks seventeenth in both full explanations and is omitted at top-10, top-5 and top-3. Reduction directly removes the sole changed counterfactual feature; further reduction does not change coverage."
