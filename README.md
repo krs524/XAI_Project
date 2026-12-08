@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-A dropout-risk prediction can flag students who may need support, but it does not explain why they are considered at risk. This study examines whether simpler explanations can faithfully reflect model behavior and provide potentially useful advising context, even for unusual student profiles. Faithfulness is assessed against independently measured model responses, not predictive performance or agreement between methods alone.
+A dropout-risk prediction can flag students who may need support, but it does not explain why the model considers them at risk. This study examines whether simpler explanations can remain faithful to model behavior while retaining information relevant to academic advising, including for students with unusual profiles. Faithfulness is assessed against independently observed model responses, rather than inferred from predictive performance or agreement between explanation methods.
 
 | Research element | Description |
 | --- | --- |
@@ -13,7 +13,7 @@ A dropout-risk prediction can flag students who may need support, but it does no
 | Explanation principle | Simplicity (Lombrozo, 2007) |
 | Explanation methods | TreeSHAP, LIME and DiCE |
 
-The focus is on potential usefulness for academic advisors, not measured improvements in their understanding or decisions.
+This is a retrospective research study, not a deployed advising system. Potential usefulness is assessed without measuring improvements in advisor understanding or decision-making.
 
 ## 2. Research Question and Objectives
 
@@ -33,14 +33,14 @@ The [Predict Students' Dropout and Academic Success dataset](https://doi.org/10.
 
 | Dataset characteristic | Count |
 | --- | ---: |
-| Retained students | 3,630 |
-| Retained predictors | 30 |
+| Students included | 3,630 |
+| Predictors used | 30 |
 | Dropout (class 1) | 1,421 |
 | Graduate (class 0) | 2,209 |
-| Development records | 2,904 |
+| Training Data | 2,904 |
 | Held-out test records | 726 |
 
-A stratified 80:20 split (seed 42) separates the development and test sets. Nominal features are one-hot encoded; other features retain their numerical values. Rare and unusual observations are kept. Preprocessing is fitted within each training fold and then on the full development set for final training.
+A stratified 80:20 split (seed 42) separates the development and test sets. Nominal features are one-hot encoded, while binary, ordinal and quantitative features retain their numerical representations. Rare and unusual observations are kept. Preprocessing is fitted within each training fold and then on the full development set for final training.
 
 ### Predictive Models
 
@@ -53,32 +53,32 @@ Both XGBoost models use the same classifier settings and five-fold stratified cr
 
 | Method | Explanation and simplification |
 | --- | --- |
-| TreeSHAP | Estimates contributions relative to a reference prediction and combines them by original feature. |
-| LIME | Approximates local predictions with a weighted linear model fitted to generated samples. |
+| TreeSHAP | Attributes the predicted dropout probability relative to a fixed background reference, combining encoded contributions by original feature. |
+| LIME | Approximates the model locally using a weighted linear surrogate fitted to generated samples. |
 | DiCE | Searches for prediction-reversing profiles, subject to feature restrictions and independent validity checks. |
 
 Primary-model TreeSHAP and LIME explanations are shortened to their top 10, 5 and 3 features without refitting. DiCE is evaluated using all accepted alternatives and the simplest among them, without assuming global minimality.
 
 ### Evaluation Framework
 
-Before generating explanations, the study measures model responses to controlled feature changes. Where needed, replacement values come from compatible development records, matched using Gower distance and checked for consistency. Global tests cover 13 individual feature targets and one joint academic target across 726 held-out students.
+Before generating explanations, the study measures model responses to controlled individual and grouped feature changes. It uses dependency-aware replacements, compatible development records and Gower distance to construct and check modified profiles. Global tests cover 13 individual feature targets and one joint academic target across 726 held-out students.
 
-Local tests attempt comparisons across all 30 original features for 60 students: 20 typical, 20 unusual and 20 difficult. Unusualness is identified using rare or unseen levels, joint contexts and distance from the nearest development record. Typical students are matched to unusual students; difficult cases include classification errors and near-threshold predictions.
+Local tests attempt individual and dependency-aware grouped comparisons across the 30 original features for 60 students: 20 typical, 20 unusual and 20 difficult. Unusualness is identified using rare or unseen levels, joint contexts and distance from the nearest development record. Typical students are matched to unusual students; difficult cases include classification errors and near-threshold predictions.
 
 NB05 brings the evaluation together in eight components:
 
 | Component | Evaluation focus |
 | --- | --- |
-| D1 - Faithfulness | Compare TreeSHAP rankings with observed feature sensitivity, test LIME on independently modified profiles, and assess DiCE reversal, acceptance and availability. |
+| D1 - Faithfulness | Compare TreeSHAP rankings with observed feature sensitivity, test LIME predictions and response directions on independently modified profiles, and assess DiCE reversal, acceptance and availability. |
 | D2 - Simplicity | Measure information retention and fidelity as attribution explanations become shorter, and assess the number and size of counterfactual changes. |
 | D3 - Agreement and disagreement | Compare rankings, feature overlap and signs, and examine six disagreement cases in detail. |
 | D4 - Stability | Compare LIME and DiCE explanations across repeated runs (seeds 42–46). |
-| D5 - Robustness | Compare explanations after shared, valid input changes (three per selected student in the reference run), alongside the actual model responses. |
+| D5 - Robustness | Compare explanations after shared, valid individual feature changes (three per student), distinguishing class-preserving from class-changing responses. |
 | D6 - Planted shortcut | Test both shortcut values with other predictors fixed, then examine shortcut prominence, agreement with model responses and recovery of known shortcut-only reversals. |
-| D7 - Stakeholder usefulness | Assess individualized information, information preservation and potential advising relevance, including three preselected student cases. |
+| D7 - Potential stakeholder usefulness | Assess individualized information, information preservation and potential advising relevance, including three preselected student cases. |
 | D8 - Synthesis | Domain alignment, hypothesis assessment, research findings and limitations. |
 
-Nine educational studies inform five domain expectations (DE1–DE5), and seven stakeholder sources inform three requirements (SR1–SR3). These guide interpretation separately from technical faithfulness. Controlled comparisons reveal model responses, not causal effects or exact ground-truth attributions. Unavailable comparisons, failed attempts and rejected alternatives remain in the evaluation.
+Nine educational studies inform five domain expectations (DE1-DE5), and seven stakeholder sources inform three requirements (SR1-SR3). These guide the assessment of educational alignment and potential advising usefulness, separately from technical faithfulness. Controlled comparisons reveal model responses, not causal effects or exact ground-truth attributions. Unavailable comparisons, failed attempts and rejected alternatives remain in the evaluation.
 
 ## 4. Repository Structure
 
@@ -131,9 +131,9 @@ NB03, NB04 and NB05 also export six, six and ten figures, respectively, in separ
 
 ## 6. Software Requirements
 
-The notebooks were developed in **Google Colab with Python 3.13.18**. All 15 reference package versions are listed in [requirements.txt](requirements.txt), including NumPy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1, XGBoost 3.4.1, SHAP 0.54.1, LIME 0.2.0.1 and DiCE-ML 0.12. The `ucimlrepo` package is needed for NB01 dataset retrieval; the later stages reuse prepared data.
+The notebooks were developed in **Google Colab with Python 3.13.18**. All 15 reference package versions are listed in [requirements.txt](requirements.txt), including the core scientific computing, machine learning and explanation libraries. The `ucimlrepo` package is needed for NB01 dataset retrieval; the later stages reuse prepared data.
 
-Follow each notebook's setup cells and check package versions before loading saved models. Install missing or mismatched dependencies using the reference versions and restart if needed. Internet access is required for package installation and NB01 data retrieval. A clean installation of all 15 packages together has not been independently tested.
+Follow each notebook's setup cells and check package versions, particularly before loading saved models. Install any missing or mismatched dependencies using the reference versions, and restart the runtime if needed. Internet access is required for package installation and NB01 data retrieval. A clean installation of all 15 packages together has not been independently tested.
 
 ## 7. Execution and Reproducibility
 
@@ -149,7 +149,7 @@ The notebooks on GitHub contain saved code, outputs, tables and interpretations.
 4. For NB05, supply the additional CSV inputs described below.
 5. Complete the validation and export cells. Download the generated computational ZIP and, where applicable, the separate figure ZIP. Keep verification outputs separate from the published reference files.
 
-For example, NB03 only needs the NB02 ZIP. NB05 uses saved model responses and explanations, reconstructing LIME surrogate outputs where needed. It does not retrain models, make new XGBoost predictions or regenerate explanations.
+For example, NB03 needs only the NB02 ZIP as its research input. NB05 uses saved model responses and explanations, reconstructing LIME surrogate outputs where needed. It does not retrain models, make new XGBoost predictions or regenerate explanations.
 
 **NB05 input upload order:**
 
@@ -167,22 +167,27 @@ Run NB01 through NB05 in order, passing each new ZIP to the next notebook. Use f
 
 ```text
 UCI dataset → NB01 → NB02 → NB03 → NB04 → NB05
-                    (each stage receives the preceding ZIP)
-                                            + three CSV inputs
+             Each stage passes its ZIP to the next.
+                                         NB05 also uses three CSVs.
 ```
 
 NB04 and NB05 record the actual input ZIP’s SHA-256 hash without requiring a fixed historical hash. Integrity, file layout and research settings are still checked. If regenerated evidence differs, review the qualitative assessments and written interpretations before reuse. Markdown cells do not update automatically.
 
 ### Reproducibility Verification
 
-All five reference archives pass integrity checks. Each preserves the files from the preceding stage byte-for-byte (7/7, 14/14, 29/29 and 41/41 at successive transfers). NB04 and NB05 were also rerun in fresh Colab environments using their published inputs:
+All five reference archives passed integrity checks and preserved the preceding stage's files byte-for-byte (7/7, 14/14, 29/29 and 41/41 at successive transfers). Each notebook was also rerun in a fresh Colab runtime using its published inputs, where applicable. The regenerated archives were compared with the reference outputs.
 
-| Stage | Comparison with reference outputs |
-| --- | --- |
-| NB04 | All 41 artifact files match in content except for runtime measurements. All six PNGs are byte-identical, and all six PDFs render identically at 200 DPI. |
-| NB05 | All 59 artifact files match in content; only the JSON key order in the provenance record differs. The six disagreement and three stakeholder case assessments match. All ten PNGs are byte-identical, and all ten PDFs render identically at 200 DPI. |
+| Stage | Computational artifact comparison | Figure comparison |
+| --- | --- | --- |
+| NB01 | All 7 files byte-identical | Not applicable |
+| NB02 | All 14 files byte-identical | Not applicable |
+| NB03 | All 29 files byte-identical | All 6 figures matched |
+| NB04 | 37 of 41 files byte-identical; the remaining 4 differ in runtime measurements only | All 6 figures matched |
+| NB05 | 58 of 59 files byte-identical; the remaining JSON file differs only in key order | All 10 figures matched |
 
-These checks support reproducibility of NB04 and NB05 using the published inputs. Fresh-run comparisons for NB01–NB03 and a separate end-to-end regeneration test remain unverified. Matching scientific results do not necessarily produce byte-identical ZIP or PDF files.
+All 22 PNG figures were byte-identical. The corresponding PDFs matched in extracted text and rendered pixels at 200 DPI, although their binary contents differed. NB05 also reproduced the six disagreement and three stakeholder case assessments. Different ZIP fingerprints do not necessarily indicate changed results because archive metadata can vary between executions.
+
+These comparisons support **stage-level reproducibility for all five notebooks**. They do not constitute a separate sequential end-to-end rerun using newly generated inputs at every stage. Fresh notebook cells and displayed outputs were not compared independently of the exported artifacts. The original reference outputs are retained.
 
 ## 8. Key Findings
 
@@ -194,7 +199,7 @@ These checks support reproducibility of NB04 and NB05 using the published inputs
 
 The experimental model’s higher scores reflect deliberate target leakage, not better advising performance. Changing only the shortcut from 0 to 1 increased dropout probability by an average of 42.26 percentage points across the 726 held-out students, confirming learned reliance.
 
-The following table shows how explanation size affects information retention and fidelity for the primary model.
+The following table summarizes the relationship between explanation size, information retention and faithfulness for the primary model.
 
 | Primary-model baseline measure (student-level median) | Full (30) | Top 10 | Top 5 | Top 3 |
 | --- | ---: | ---: | ---: | ---: |
@@ -205,18 +210,18 @@ The following table shows how explanation size affects information retention and
 
 *pp = percentage points; MAE = mean absolute error. Sensitivity retention includes only features with valid individual comparisons (100% for the full explanation by definition). LIME results are based on independent individual replacements.*
 
-- **TreeSHAP:** Full explanations reconstructed all 60 primary-model predictions within numerical tolerance. Median rank correlation with observed feature sensitivity was 0.7481. Shorter explanations retained more contribution magnitude than observed sensitivity, illustrating why accurate reconstruction alone does not establish faithfulness.
-- **LIME:** Shorter explanations selected more consistent feature sets across seeds but agreed less often with the direction of nonzero model responses. Some prediction-change error measures improved despite this decline. All 2,699,460 generated non-anchor row instances across 540 runs failed at least one consistency check; none were filtered or repaired.
-- **DiCE:** All 510 distinct primary-model baseline alternatives reversed the prediction, but only 205 (40.20%) passed every acceptance check. These involved one or two feature changes and were available for 35 of 60 students. Nine queries were unsupported; 16 had no accepted alternative.
-- **Agreement and unusual profiles:** Full TreeSHAP and LIME rankings had a median Spearman correlation of 0.508. Accepted counterfactuals were available for 5 of 20 unusual, 11 of 20 typical and 19 of 20 difficult students. TreeSHAP retained less sensitivity for unusual profiles, but LIME did not consistently perform worse. Nine of 180 shared robustness modifications changed the predicted class, so explanation changes must be considered alongside model responses.
+- **TreeSHAP:** Full explanations reconstructed all 60 primary-model predictions within numerical tolerance. The median Spearman correlation with observed feature sensitivity was 0.7481. Moderate simplification retained substantial information, but contribution retention exceeded sensitivity retention at every reduced size. Accurate reconstruction alone does not establish faithfulness.
+- **LIME:** Shorter explanations selected more consistent feature sets across seeds but agreed less often with the direction of nonzero model responses. Prediction-change MAE decreased despite this decline in directional agreement. Across 540 runs, all 2,699,460 generated non-anchor samples introduced at least one violation of the defined consistency rules. The neighborhoods were retained without filtering or repair.
+- **DiCE:** All 510 distinct primary-model baseline alternatives reversed the prediction, but only 205 (40.20%) passed every acceptance check. Accepted alternatives involved one or two feature changes and were available for 35 of 60 students. Nine queries were unsupported, and the other 16 unsuccessful queries returned no accepted alternative.
+- **Agreement and unusual profiles:** Full TreeSHAP and LIME rankings had a median Spearman correlation of 0.508. Disagreement alone does not establish which method is more faithful. Accepted counterfactuals were available for 5 of 20 unusual, 11 of 20 typical and 19 of 20 difficult students. TreeSHAP retained less sensitivity for unusual profiles, but LIME did not consistently perform worse. Nine of 180 shared robustness modifications changed the predicted class, so explanation changes must be considered alongside model responses.
 - **Constructed shortcut:** In the experimental baseline, TreeSHAP ranked the shortcut among the top three for 58 of 60 students; LIME ranked it first for all 60. DiCE found none of the 31 known shortcut-only reversals, including the 27 supported queries. Feature prominence alone does not guarantee an accurate account of model reliance.
-- **Domain and stakeholder evidence:** Responses to academic progression and financial indicators generally aligned with domain expectations. Shorter explanations sometimes omitted related information needed for interpretation. Of 92 individual feature changes in accepted Dropout-to-Graduate counterfactuals, only four were judged potentially actionable by the researcher. These are not proven interventions.
+- **Domain and stakeholder evidence:** Observed primary-model behavior was consistent with four of the five domain expectations; the additional predictive role of prior academic preparation remained inconclusive. Academic progression and financial responses generally aligned with the corresponding expectations, but explanations did not always capture them faithfully. Shorter explanations sometimes omitted related information needed for interpretation. Of 92 individual feature changes in accepted Dropout-to-Graduate counterfactuals, only four were judged potentially actionable by the researcher. These are not proven interventions.
 
-**Hypothesis assessment:** H1 and H2 were supported descriptively, while H3 was partially supported. Simpler explanations can preserve important predictive information, but useful advising context depends on the method, student profile and decision. No method or explanation size performed best across all evaluation dimensions.
+**Hypothesis assessment:** H1 and H2 were supported descriptively, while H3 was partially supported. Simpler explanations can preserve important predictive information, but their potential usefulness for advising depends on the method, explanation size, student profile and context needed for the decision. No method or explanation size performed best across all evaluation dimensions.
 
 ## 9. Limitations
 
-The study uses one retrospective dataset, a fixed model configuration across two conditions and a local sample selected for comparison rather than representativeness. Availability of every predictor at the intended advising point, probability calibration and prospective advising performance remain unverified. Results depend on the replacement strategy, compatible records, TreeSHAP's background, LIME's generated neighborhoods and DiCE's search and validity restrictions.
+The study uses one retrospective dataset, a fixed model configuration across two conditions and a local sample selected for comparison rather than representativeness. Exact availability of every predictor at the intended advising point, probability calibration and prospective advising performance remain unverified. Observed sensitivity depends on the replacement strategy and available compatible records. Results also depend on the explanation settings, including TreeSHAP's background, LIME's generated neighborhoods and DiCE's search and validity restrictions.
 
 Feature count measures explanation size, not human understanding. Stakeholder assessments draw on literature and researcher judgments, without direct advisor evaluation. Prediction reversal and record consistency do not establish causal effects, intervention feasibility or practical benefit. The models are intended for research, not autonomous student-support decisions.
 
