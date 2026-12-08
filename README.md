@@ -15,7 +15,7 @@ A dropout-risk prediction can flag students who may need support, but it does no
 
 This is a retrospective research study, not a deployed advising system. Potential usefulness is assessed without measuring improvements in advisor understanding or decision-making.
 
-## 2. Research Question and Objectives
+## 2. Research Question and Hypotheses
 
 **Research question:** Can simple explanations of student dropout-risk predictions remain faithful to model behavior while providing potentially useful information for academic advisors making student-support decisions, even for students with unusual profiles?
 
@@ -44,7 +44,7 @@ A stratified 80:20 split (seed 42) separates the development and test sets. Nomi
 
 ### Predictive Models
 
-Both XGBoost models use the same classifier settings and five-fold stratified cross-validation splits. After training, they remain fixed throughout testing. Dropout is predicted when its probability exceeds 0.50.
+Both XGBoost models use the same classifier configuration (200 trees, maximum depth of 3 and learning rate of 0.05) and five-fold stratified cross-validation splits. After training, they remain fixed throughout testing. Dropout is predicted when its probability exceeds 0.50.
 
 - **Primary model:** Uses all 30 retained predictors. Simplicity concerns explanations, not the model's feature set.
 - **Experimental model:** Adds a binary feature designed to match the outcome with probability 0.90. This deliberate target leakage tests whether explanations reveal learned shortcut reliance. The experimental model is not intended for deployment.
@@ -185,7 +185,9 @@ All five reference archives passed integrity checks and preserved the preceding 
 | NB04 | 37 of 41 files byte-identical; the remaining 4 differ in runtime measurements only | All 6 figures matched |
 | NB05 | 58 of 59 files byte-identical; the remaining JSON file differs only in key order | All 10 figures matched |
 
-All 22 PNG figures were byte-identical. The corresponding PDFs matched in extracted text and rendered pixels at 200 DPI, although their binary contents differed. NB05 also reproduced the six disagreement and three stakeholder case assessments. Different ZIP fingerprints do not necessarily indicate changed results because archive metadata can vary between executions.
+All 22 PNG figures were byte-identical. The corresponding PDFs matched in extracted text and rendered pixels at 200 DPI, although their binary contents differed. NB05 also reproduced the supporting evidence for the six disagreement and three stakeholder cases and verified the previously recorded assessments. Different ZIP fingerprints do not necessarily indicate changed results because archive metadata can vary between executions.
+
+For NB04, the four differing files contain execution-time measurements. The two differing Parquet files were compared using their schemas and encoded column contents rather than fully decoded tables.
 
 These comparisons support **stage-level reproducibility for all five notebooks**. They do not constitute a separate sequential end-to-end rerun using newly generated inputs at every stage. Fresh notebook cells and displayed outputs were not compared independently of the exported artifacts. The original reference outputs are retained.
 
@@ -211,7 +213,7 @@ The following table summarizes the relationship between explanation size, inform
 *pp = percentage points; MAE = mean absolute error. Sensitivity retention includes only features with valid individual comparisons (100% for the full explanation by definition). LIME results are based on independent individual replacements.*
 
 - **TreeSHAP:** Full explanations reconstructed all 60 primary-model predictions within numerical tolerance. The median Spearman correlation with observed feature sensitivity was 0.7481. Moderate simplification retained substantial information, but contribution retention exceeded sensitivity retention at every reduced size. Accurate reconstruction alone does not establish faithfulness.
-- **LIME:** Shorter explanations selected more consistent feature sets across seeds but agreed less often with the direction of nonzero model responses. Prediction-change MAE decreased despite this decline in directional agreement. Across 540 runs, all 2,699,460 generated non-anchor samples introduced at least one violation of the defined consistency rules. The neighborhoods were retained without filtering or repair.
+- **LIME:** Shorter explanations selected more consistent feature sets across seeds but agreed less often with the direction of nonzero model responses. Prediction-change MAE decreased despite this decline in directional agreement. Across 540 runs, all 2,699,460 generated non-anchor sample instances failed at least one absolute and one relative consistency check. The neighborhoods were retained without filtering or repair.
 - **DiCE:** All 510 distinct primary-model baseline alternatives reversed the prediction, but only 205 (40.20%) passed every acceptance check. Accepted alternatives involved one or two feature changes and were available for 35 of 60 students. Nine queries were unsupported, and the other 16 unsuccessful queries returned no accepted alternative.
 - **Agreement and unusual profiles:** Full TreeSHAP and LIME rankings had a median Spearman correlation of 0.508. Disagreement alone does not establish which method is more faithful. Accepted counterfactuals were available for 5 of 20 unusual, 11 of 20 typical and 19 of 20 difficult students. TreeSHAP retained less sensitivity for unusual profiles, but LIME did not consistently perform worse. Nine of 180 shared robustness modifications changed the predicted class, so explanation changes must be considered alongside model responses.
 - **Constructed shortcut:** In the experimental baseline, TreeSHAP ranked the shortcut among the top three for 58 of 60 students; LIME ranked it first for all 60. DiCE found none of the 31 known shortcut-only reversals, including the 27 supported queries. Feature prominence alone does not guarantee an accurate account of model reliance.
