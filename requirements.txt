@@ -1,13 +1,28 @@
+# Reference environment: Python 3.13.18 (Google Colab)
+
+# Scientific computing
 numpy==2.4.6
 pandas==2.2.3
 scipy==1.16.3
+
+# Machine learning
 scikit-learn==1.6.1
 xgboost==3.4.1
+
+# Explainable AI
 shap==0.54.1
 lime==0.2.0.1
 dice-ml==0.12
-joblib==1.6.0
-pyarrow==23.0.1
-matplotlib==3.10.0
+
+# Data access and artifact management
 ucimlrepo==0.0.7
-tqdm
+pyarrow==23.0.1
+joblib==1.6.0
+
+# Visualization
+matplotlib==3.10.0
+
+# Additional dependencies
+tqdm==4.67.3
+ipython==7.34.0
+raiutils==0.4.3
